@@ -1,0 +1,43 @@
+# Recipe defaults. `local.toml` next to this file overrides them for one Mac (copy local.example.toml); an
+# environment variable of the same name in upper case overrides both (e.g. PORT=8888 python3 -m mac up).
+
+[model]
+# ACE-Music/ACE-Music-V1-Flash as published (BF16 LM/DSpark/DiT + FP32 EAR-VAE2; nothing is converted).
+# hf download ACE-Music/ACE-Music-V1-Flash --revision 5d871e92f030e22ff9f2f8b1c61c78ffc7de6549 --local-dir ~/models/ACE-Music-V1-Flash
+model_repo = "ACE-Music/ACE-Music-V1-Flash"
+model_revision = "5d871e92f030e22ff9f2f8b1c61c78ffc7de6549"
+model_dir = "~/models/ACE-Music-V1-Flash"
+
+[engine]
+# Native Apple Silicon Metal ACE-Music-V1-Flash engine + HTTP server + embedded Music Studio UI on BobClawblaw/TensorFold:
+# Qwen3.5 hybrid GDN/GQA LM with orthoinj loop recurrence, DSpark speculative drafter, 24-layer bidirectional DiT
+# (15-step AB3/Euler flow matching, 16-slot refiner, dual causal text encoders), EAR-VAE2 48 kHz stereo decoder
+# with 4096-pt centered iSTFT and multi-window streaming overlap-add, and embedded GET /music Music Studio UI.
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_branch = "feat/ace-music-v1-flash"
+tensorfold_sha = "36db71c90e1282cc8a4edba0965c2779bf90657a"
+tensorfold_src = ""                      # optional local TensorFold checkout; empty clones tensorfold_repo under tf_cache
+zig = "zig"                              # Zig 0.17.0 (.zig-version in the checkout)
+zig_cpu = "apple_m1"                     # portable Apple Silicon CPU target; Metal uses NAX on M5 and simdgroup on M1-M4
+binary = ""                              # optional prebuilt ace-music-generate binary
+server_binary = ""                       # optional prebuilt tensorfold-native binary
+
+[local]
+tf_cache = "~/.cache/ace-music-v1-flash"
+
+[serve]
+host = "0.0.0.0"                         # bind 0.0.0.0 for LAN access to Music Studio (/music) and /v1/audio/music
+port = 8888
+served_name = "ACE-Music-V1-Flash"
+api_key_file = ""                        # optional --api-key-file path
+
+[generate]
+# Default generation settings for `python3 -m mac generate`.
+duration = 30.0
+steps = 15
+sampler = "ab3"                          # "ab3" (Adams-Bashforth 3rd order) or "euler"
+loop_depth = 2                           # 1, 2, or 3 (orthoinj LM loop recurrence depth)
+seed = 42
+streaming = true                         # multi-window overlap-add DiT + EAR-VAE2 decode for songs > 30s
+draft = true                             # DSpark speculative drafter
+use_abc = false                          # ABC musical score planning before acoustic tokens

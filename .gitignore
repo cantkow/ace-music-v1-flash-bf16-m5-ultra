@@ -1,0 +1,7 @@
+local.toml
+__pycache__/
+*.pyc
+*.wav
+*.pcm
+out/
+.DS_Store

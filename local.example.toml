@@ -1,0 +1,16 @@
+# Copy to local.toml (git-ignored) and change what differs on this Mac.
+[model]
+model_dir = "~/models/ACE-Music-V1-Flash"
+
+[engine]
+tensorfold_src = ""                      # optional local TensorFold clone; empty clones pinned fork repo
+zig = "zig"                              # path to Zig 0.17.0 if not on PATH
+zig_cpu = "apple_m1"                     # portable Apple Silicon target; Metal selects NAX on M5 automatically
+binary = ""                              # optional prebuilt ace-music-generate path
+server_binary = ""                       # optional prebuilt tensorfold-native path
+
+[serve]
+host = "0.0.0.0"                         # bind 0.0.0.0 for LAN access to Music Studio (/music) and /v1/audio/music
+port = 8888
+served_name = "ACE-Music-V1-Flash"
+api_key_file = ""                        # optional --api-key-file path (leaves /music and /health readable)
