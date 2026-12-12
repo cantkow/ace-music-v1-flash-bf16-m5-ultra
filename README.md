@@ -1,8 +1,8 @@
 # ACE-Music-V1-Flash on Apple Silicon (100% Native TensorFold Metal + Music Studio UI)
 
-Native Apple Silicon Metal serving, CLI, and embedded **Music Studio** recipe for **[ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)** (`5d871e92`), running **100% natively in Zig + Metal** (`BobClawblaw/TensorFold` branch `feat/ace-music-v1-flash` @ `36db71c90e`) with **zero Python, PyTorch, or Node required** at inference time.
+Native Apple Silicon Metal serving, CLI, and embedded **Music Studio** recipe for **[ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)** (`5d871e92`), running **100% natively in Zig + Metal** (`BobClawblaw/TensorFold` branch `feat/ace-music-v1-flash` @ `9c91e42dfe`) with **zero Python, PyTorch, or Node required** at inference time.
 
-- **Live qualification report:** [ACE-Music-V1-Flash on Apple M5 Ultra (`recipe-harness`)](https://recipes.c21r.com/target/ace-music-v1-flash-m5/)
+- **Live qualification report:** [ACE-Music-V1-Flash on Apple M5 Ultra (`recipe-harness` run `20261212-011213-ace-music`)](https://recipes.c21r.com/target/ace-music-v1-flash-m5/20261212-011213-ace-music/) (`3/3` tracks, peak `1.32x RT`, byte-exact repeat verified, Music Studio `/music` UI OK, `4/4` API refusals).
 - **Embedded Music Studio Web UI (`GET /music`):** Served directly from the `tensorfold-native` binary with zero frontend build step. Includes style/genre presets, lyrics editor (`[Verse]` / `[Chorus]` / `[Bridge]` tags), BPM / Key / Time Signature / ABC score controls, sampler and seed controls, live stereo waveform player, per-stage timing breakdown, and a session Take History sidebar with instant replay and WAV downloads.
 - **Full native Metal pipeline (~12.9 GB unified memory, ~4 s cold load):**
   - **Qwen3.5 Hybrid GDN/GQA LM** with `orthoinj` loop recurrence (`loop_depth = 1..3`, default `2`) and **DSpark speculative drafter** (`32/32` greedy-exact).
@@ -226,15 +226,21 @@ Verified on **1x Apple M5 Ultra (256 GB), macOS**, comparing the native Metal en
 |---|---|---|
 | Qwen3.5 Hybrid GDN/GQA LM + `orthoinj` loop (`depth=2`, 32 visits) | Cosine similarity / SNR | `cos = 0.999766`, `SNR = 33.17 dB`, identical top-5 tokens `[248068, 248046, 27, 198, 55]` |
 | DSpark speculative drafter (`--check-draft-exact`) | Greedy token match | `32/32` identical |
-| 24-layer Bidirectional DiT + dual text encoders + 16-slot refiner (15-step AB3) | Cosine similarity / SNR | `cos = 0.999916`, `SNR = 37.77 dB` |
+| 24-layer Bidirectional DiT + dual text encoders + 16-slot refiner (15-step AB3) | Cosine similarity / SNR | `cos = 0.999945`, `SNR = 39.58 dB` |
 | EAR-VAE2 Audio Decoder + 4096-pt centered iSTFT | Cosine similarity / SNR | `cos = 1.000000`, `SNR = 97.49 dB` (RMS `0.10928` vs `0.10928`, peak `0.83792` vs `0.83792`) |
 | Determinism (repeated seed) | Byte equality | Byte-identical WAV output across runs |
 
-### Measured Latency & Memory (1x Apple M5 Ultra, Engine `36db71c90e`)
+### Measured Latency & Memory (1x Apple M5 Ultra, Engine `9c91e42dfe`)
 
-- **Cold load time:** `~4-6 s`
-- **Active unified memory footprint:** `~12.9 GiB` (`13.6 GiB` peak during decode)
-- **Live qualification runs:** See [ACE-Music-V1-Flash on `recipe-harness`](https://recipes.c21r.com/target/ace-music-v1-flash-m5/) for the latest ReleaseFast wall times, real-time ratios (`x RT`), stereo RMS/peak checks, byte-exact repeat verification, Music Studio `/music` check, and API refusal checks.
+Verified via `recipe-harness` run [`20261212-011213-ace-music`](https://recipes.c21r.com/target/ace-music-v1-flash-m5/20261212-011213-ace-music/) (`ReleaseFast`, `5 s` cold load, `~12.9 GiB` active unified memory / `13.6 GiB` peak):
+
+| Case | Audio | Wall | LM / DiT / Decoder | Speed | Stereo RMS (L / R) | Repeat |
+|---|---:|---:|---|---:|---|---|
+| `lofi-15s` (96 BPM, D minor) | `15.00 s` | `13.22 s` | `9.1 s / 2.3 s / 1.8 s` | `1.13x RT` | `0.149 / 0.150` | byte-identical |
+| `vocal-30s` (lyrics, 120 BPM, F major) | `29.76 s` | `22.54 s` | `15.2 s / 3.6 s / 3.7 s` | `1.32x RT` | `0.133 / 0.136` | - |
+| `abc-stream-40s` (ABC + streaming, 143 BPM, G minor) | `40.00 s` | `42.35 s` | `26.8 s / 8.1 s / 7.4 s` | `0.94x RT` | `0.113 / 0.120` | - |
+
+Additional gate checks: `GET /music` Music Studio UI (`200 OK`, `28,718` bytes HTML) and `4/4` invalid-parameter API refusals (`empty-caption`, `bad-sampler`, `bad-duration`, `bad-loop-depth`).
 
 ---
 
@@ -245,7 +251,7 @@ All defaults live in [recipe.toml](recipe.toml). Copy [local.example.toml](local
 | Component | Pin |
 |---|---|
 | Model checkpoint | [`ACE-Music/ACE-Music-V1-Flash`](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) @ `5d871e92f030e22ff9f2f8b1c61c78ffc7de6549` |
-| Engine repository | [`BobClawblaw/TensorFold`](https://github.com/BobClawblaw/TensorFold/tree/feat/ace-music-v1-flash) branch `feat/ace-music-v1-flash` @ `36db71c90e1282cc8a4edba0965c2779bf90657a` |
+| Engine repository | [`BobClawblaw/TensorFold`](https://github.com/BobClawblaw/TensorFold/tree/feat/ace-music-v1-flash) branch `feat/ace-music-v1-flash` @ `9c91e42dfef1fec755880519b13ce0240deb3f65` |
 | Compiler | Zig `0.17.0` (`-Doptimize=ReleaseFast -Dcpu=apple_m1`) |
 | Default endpoint | `http://0.0.0.0:8888` (`GET /music`, `POST /v1/audio/music`) |
 

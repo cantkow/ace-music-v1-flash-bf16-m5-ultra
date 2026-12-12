@@ -15,7 +15,7 @@ model_dir = "~/models/ACE-Music-V1-Flash"
 # with 4096-pt centered iSTFT and multi-window streaming overlap-add, and embedded GET /music Music Studio UI.
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "feat/ace-music-v1-flash"
-tensorfold_sha = "36db71c90e1282cc8a4edba0965c2779bf90657a"
+tensorfold_sha = "9c91e42dfef1fec755880519b13ce0240deb3f65"
 tensorfold_src = ""                      # optional local TensorFold checkout; empty clones tensorfold_repo under tf_cache
 zig = "zig"                              # Zig 0.17.0 (.zig-version in the checkout)
 zig_cpu = "apple_m1"                     # portable Apple Silicon CPU target; Metal uses NAX on M5 and simdgroup on M1-M4
