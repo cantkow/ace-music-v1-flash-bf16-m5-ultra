@@ -15,7 +15,7 @@ class Settings:
     model_repo: str = "ACE-Music/ACE-Music-V1-Flash"
     model_revision: str = "5d871e92f030e22ff9f2f8b1c61c78ffc7de6549"
     model_dir: str = "~/models/ACE-Music-V1-Flash"
-    tensorfold_repo: str = "https://github.com/BobClawblaw/TensorFold.git"
+    tensorfold_repo: str = "https://github.com/cantkow/TensorFold.git"
     tensorfold_branch: str = "feat/ace-music-v1-flash"
     tensorfold_sha: str = ""
     tensorfold_src: str = ""

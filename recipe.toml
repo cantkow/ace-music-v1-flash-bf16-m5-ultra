@@ -9,11 +9,11 @@ model_revision = "5d871e92f030e22ff9f2f8b1c61c78ffc7de6549"
 model_dir = "~/models/ACE-Music-V1-Flash"
 
 [engine]
-# Native Apple Silicon Metal ACE-Music-V1-Flash engine + HTTP server + embedded Music Studio UI on BobClawblaw/TensorFold:
+# Native Apple Silicon Metal ACE-Music-V1-Flash engine + HTTP server + embedded Music Studio UI on cantkow/TensorFold:
 # Qwen3.5 hybrid GDN/GQA LM with orthoinj loop recurrence, DSpark speculative drafter, 24-layer bidirectional DiT
 # (15-step AB3/Euler flow matching, 16-slot refiner, dual causal text encoders), EAR-VAE2 48 kHz stereo decoder
 # with 4096-pt centered iSTFT and multi-window streaming overlap-add, and embedded GET /music Music Studio UI.
-tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_repo = "https://github.com/cantkow/TensorFold.git"
 tensorfold_branch = "feat/ace-music-v1-flash"
 tensorfold_sha = "9c91e42dfef1fec755880519b13ce0240deb3f65"
 tensorfold_src = ""                      # optional local TensorFold checkout; empty clones tensorfold_repo under tf_cache

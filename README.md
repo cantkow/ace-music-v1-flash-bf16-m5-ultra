@@ -1,6 +1,6 @@
 # ACE-Music-V1-Flash on Apple Silicon (100% Native TensorFold Metal + Music Studio UI)
 
-Native Apple Silicon Metal serving, CLI, and embedded **Music Studio** recipe for **[ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)** (`5d871e92`), running **100% natively in Zig + Metal** (`BobClawblaw/TensorFold` branch `feat/ace-music-v1-flash` @ `9c91e42dfe`) with **zero Python, PyTorch, or Node required** at inference time.
+Native Apple Silicon Metal serving, CLI, and embedded **Music Studio** recipe for **[ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)** (`5d871e92`), running **100% natively in Zig + Metal** (`cantkow/TensorFold` branch `feat/ace-music-v1-flash` @ `9c91e42dfe`) with **zero Python, PyTorch, or Node required** at inference time.
 
 - **Live qualification report:** [ACE-Music-V1-Flash on Apple M5 Ultra (`recipe-harness` run `20261212-011213-ace-music`)](https://recipes.c21r.com/target/ace-music-v1-flash-m5/20261212-011213-ace-music/) (`3/3` tracks, peak `1.32x RT`, byte-exact repeat verified, Music Studio `/music` UI OK, `4/4` API refusals).
 - **Embedded Music Studio Web UI (`GET /music`):** Served directly from the `tensorfold-native` binary with zero frontend build step. Includes style/genre presets, lyrics editor (`[Verse]` / `[Chorus]` / `[Bridge]` tags), BPM / Key / Time Signature / ABC score controls, sampler and seed controls, live stereo waveform player, per-stage timing breakdown, and a session Take History sidebar with instant replay and WAV downloads.
@@ -18,7 +18,7 @@ Native Apple Silicon Metal serving, CLI, and embedded **Music Studio** recipe fo
 Needs an Apple Silicon Mac (24 GB+ unified memory recommended; ~13.6 GB disk for weights, ~12.9 GB active unified memory while serving), `git`, `hf` (`huggingface_hub` CLI), [Zig 0.17.0](https://ziglang.org/download/), and Python 3.11+ (standard library only for the convenience launcher).
 
 ```bash
-git clone https://github.com/BobClawblaw/ace-music-v1-flash-bf16-m5-ultra.git
+git clone https://github.com/cantkow/ace-music-v1-flash-bf16-m5-ultra.git
 cd ace-music-v1-flash-bf16-m5-ultra
 
 # 1. Download ACE-Music-V1-Flash at the pinned revision (~13.6 GB)
@@ -251,7 +251,7 @@ All defaults live in [recipe.toml](recipe.toml). Copy [local.example.toml](local
 | Component | Pin |
 |---|---|
 | Model checkpoint | [`ACE-Music/ACE-Music-V1-Flash`](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) @ `5d871e92f030e22ff9f2f8b1c61c78ffc7de6549` |
-| Engine repository | [`BobClawblaw/TensorFold`](https://github.com/BobClawblaw/TensorFold/tree/feat/ace-music-v1-flash) branch `feat/ace-music-v1-flash` @ `9c91e42dfef1fec755880519b13ce0240deb3f65` |
+| Engine repository | [`cantkow/TensorFold`](https://github.com/cantkow/TensorFold/tree/feat/ace-music-v1-flash) branch `feat/ace-music-v1-flash` @ `9c91e42dfef1fec755880519b13ce0240deb3f65` |
 | Compiler | Zig `0.17.0` (`-Doptimize=ReleaseFast -Dcpu=apple_m1`) |
 | Default endpoint | `http://0.0.0.0:8888` (`GET /music`, `POST /v1/audio/music`) |
 
